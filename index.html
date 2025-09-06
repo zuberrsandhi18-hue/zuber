@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>For You ❤️</title>
+  <meta name="description" content="A little love note, just for you." />
+  <meta property="og:title" content="A little surprise 💌" />
+  <meta property="og:description" content="Open me." />
+  <meta property="og:type" content="website" />
+  <meta name="theme-color" content="#ff6aa2" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg1: #0f0c29;
+      --bg2: #302b63;
+      --bg3: #24243e;
+      --accent: #ff6aa2;
+      --soft: rgba(255,255,255,.08);
+      --glass: rgba(255,255,255,.12);
+    }
+    * { box-sizing: border-box; }
+    html, body { height: 100%; }
+    body {
+      margin: 0;
+      font-family: 'Poppins', system-ui, sans-serif;
+      color: #fff;
+      background: radial-gradient(1200px 800px at 10% -10%, #ff7ab6 0%, transparent 55%),
+                  radial-gradient(900px 700px at 110% 0%, #7aa8ff 0%, transparent 45%),
+                  linear-gradient(135deg, var(--bg1), var(--bg2) 45%, var(--bg3));
+      overflow-x: hidden;
+    }
+    .hearts { position: fixed; inset: 0; pointer-events: none; overflow: hidden; z-index: 0; }
+    .heart { position: absolute; width: 16px; height: 16px; background: var(--accent); transform: rotate(45deg); opacity: .75; filter: drop-shadow(0 4px 16px rgba(255,106,162,.5)); animation: float 12s linear infinite; }
+    .heart:before, .heart:after { content: ""; position: absolute; width: 16px; height: 16px; background: var(--accent); border-radius: 50%; }
+    .heart:before { top: -8px; left: 0; }
+    .heart:after { left: -8px; top: 0; }
+    @keyframes float { 0% { transform: translateY(110vh) rotate(45deg) scale(.8); } 100% { transform: translateY(-10vh) rotate(45deg) scale(1.2); } }
+    .wrap { position: relative; z-index: 1; min-height: 100%; display: grid; place-items: center; padding: 32px; }
+    .card { width: min(720px, 94vw); border-radius: 28px; padding: 28px; backdrop-filter: blur(10px); background: linear-gradient(135deg, rgba(255,255,255,.14), rgba(255,255,255,.07)); box-shadow: 0 20px 50px rgba(0,0,0,.35), inset 0 1px 0 rgba(255,255,255,.2); border: 1px solid rgba(255,255,255,.18); }
+    .title { font-family: 'Great Vibes', cursive; font-size: clamp(36px, 7vw, 64px); text-align: center; margin: 8px 0 4px; color: #fff; text-shadow: 0 2px 16px rgba(255,106,162,.45); }
+    .subtitle { text-align: center; opacity: .9; margin-bottom: 18px; }
+    .divider { height: 1px; background: linear-gradient(90deg, transparent, rgba(255,255,255,.5), transparent); margin: 14px 0 18px; }
+    .btn { display: inline-flex; align-items: center; justify-content: center; gap: 10px; border: 0; padding: 14px 20px; border-radius: 999px; font-weight: 600; font-size: 16px; background: linear-gradient(135deg, #ff85b4, #ff5f9a); color: #1a0920; cursor: pointer; box-shadow: 0 10px 24px rgba(255,106,162,.45); transition: transform .12s ease, box-shadow .2s ease, filter .2s ease; }
+    .btn:hover { transform: translateY(-1px) scale(1.02); filter: saturate(1.05); box-shadow: 0 14px 30px rgba(255,106,162,.55); }
+    .btn:active { transform: translateY(0) scale(.99); }
+    .note { font-size: 15px; opacity: .85; text-align: center; margin-top: 12px; }
+    .hidden { display: none; }
+    .msg { margin-top: 18px; font-size: clamp(16px, 2.2vw, 20px); line-height: 1.7; text-align: center; }
+    .msg strong { color: #ffd1e4; }
+    .ily { font-family: 'Great Vibes', cursive; font-size: clamp(44px, 8vw, 90px); text-align: center; margin: 8px 0 2px; letter-spacing: .5px; background: radial-gradient(circle at 50% 60%, #fff, #ffd4ea 30%, #ff6aa2 70%); -webkit-background-clip: text; background-clip: text; color: transparent; filter: drop-shadow(0 6px 30px rgba(255,106,162,.55)); opacity: 0; transform: translateY(12px) scale(.98); transition: all .7s cubic-bezier(.2,.7,.1,1.0); }
+    .ily.show { opacity: 1; transform: translateY(0) scale(1); }
+    .tag { text-align: center; opacity: .7; font-size: 12px; margin-top: 18px; }
+    canvas { position: fixed; inset: 0; pointer-events: none; z-index: 2; }
+  </style>
+</head>
+<body>
+  <div class="hearts" id="hearts"></div>
+  <canvas id="confetti"></canvas>
+
+  <div class="wrap">
+    <section class="card">
+      <h1 class="title" id="headline">For My Forever Love</h1>
+      <p class="subtitle" id="sub">To my dearest, the one who holds my soul…</p>
+      <div class="divider"></div>
+
+      <div style="display:flex; justify-content:center; gap:12px; flex-wrap:wrap;">
+        <button class="btn" id="openBtn">Click to open 💌</button>
+        <button class="btn" id="shareBtn">Copy link 🔗</button>
+      </div>
+
+      <p class="note">Sound is off by default. If you want music, unmute after opening. 🔈</p>
+
+      <div id="reveal" class="hidden">
+        <h2 class="ily" id="ily">I love you</h2>
+        <p class="msg" id="msg">
+          No matter how many storms we face, no matter how many times we argue, nothing will ever break us apart. <br><br>
+          You are my safe place, my best friend, my soulmate, my forever. ❤️ <br><br>
+          I promise, in every lifetime, in every world, I will find you and choose you again and again. <strong>We are unshakable, unbreakable, unstoppable.</strong> 💞
+        </p>
+        <audio id="song" preload="auto">
+          <source src="https://cdn.pixabay.com/download/audio/2022/10/27/audio_0c3b9e3d27.mp3?filename=romantic-ambient-124477.mp3" type="audio/mpeg">
+        </audio>
+      </div>
+
+      <p class="tag" id="tag">Z & T • Eternal</p>
+    </section>
+  </div>
+
+  <script>
+    const hearts = document.getElementById('hearts')
+    const makeHeart = () => {
+      const h = document.createElement('div')
+      h.className = 'heart'
+      const size = 10 + Math.random() * 22
+      h.style.width = size + 'px'
+      h.style.height = size + 'px'
+      h.style.left = Math.random() * 100 + 'vw'
+      h.style.animationDuration = 10 + Math.random() * 10 + 's'
+      h.style.animationDelay = (-Math.random() * 12) + 's'
+      h.style.opacity = .5 + Math.random() * .5
+      hearts.appendChild(h)
+      setTimeout(() => h.remove(), 23000)
+    }
+    for (let i = 0; i < 28; i++) makeHeart()
+    setInterval(makeHeart, 600)
+
+    const openBtn = document.getElementById('openBtn')
+    const shareBtn = document.getElementById('shareBtn')
+    const reveal = document.getElementById('reveal')
+    const ily = document.getElementById('ily')
+    const song = document.getElementById('song')
+
+    openBtn.addEventListener('click', () => {
+      reveal.classList.remove('hidden')
+      requestAnimationFrame(() => ily.classList.add('show'))
+      song.volume = 0.35; song.play().catch(() => {})
+      popConfetti()
+    })
+
+    shareBtn.addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(location.href)
+        shareBtn.textContent = 'Link copied ✅'
+        setTimeout(() => shareBtn.textContent = 'Copy link 🔗', 2000)
+      } catch {
+        shareBtn.textContent = 'Copy failed — long‑press URL'
+        setTimeout(() => shareBtn.textContent = 'Copy link 🔗', 2200)
+      }
+    })
+
+    const canvas = document.getElementById('confetti')
+    const ctx = canvas.getContext('2d')
+    let w, h
+    const resize = () => { w = canvas.width = innerWidth; h = canvas.height = innerHeight }
+    addEventListener('resize', resize); resize()
+
+    function popConfetti() {
+      const pieces = Array.from({ length: 130 }, () => ({
+        x: Math.random() * w,
+        y: -20 - Math.random() * 60,
+        r: 4 + Math.random() * 6,
+        vy: 2 + Math.random() * 3.5,
+        vx: -1 + Math.random() * 2,
+        a: Math.random() * Math.PI,
+        life: 120 + Math.random() * 60
+      }))
+      let frame = 0
+      const tick = () => {
+        ctx.clearRect(0,0,w,h)
+        pieces.forEach(p => {
+          p.x += p.vx; p.y += p.vy; p.a += 0.05; p.life--
+          ctx.save(); ctx.translate(p.x, p.y); ctx.rotate(p.a)
+          ctx.fillStyle = ['#ff6aa2','#ffd1e4','#fff','#7aa8ff','#ffd463'][p.r|0 % 5]
+          ctx.fillRect(-p.r, -p.r, p.r*2, p.r*2)
+          ctx.restore()
+        })
+        frame++
+        if (frame < 220) requestAnimationFrame(tick)
+        else ctx.clearRect(0,0,w,h)
+      }
+      tick()
+    }
+  </script>
+</body>
+</html>
